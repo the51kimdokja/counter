@@ -1,0 +1,289 @@
+html, body, #root, .App {
+    height: 100%;
+    min-height: 100vh;
+}
+
+body {
+    background: #070b24;
+    overflow: hidden;
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+*::selection {
+    background: rgba(255, 140, 190, 0.35);
+    color: #fff;
+}
+
+/* ========================================================================== */
+/*  Night sky                                                                 */
+/* ========================================================================== */
+.star {
+    position: absolute;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 0 currentColor;
+    animation: twinkle ease-in-out infinite;
+}
+.star-cross::before,
+.star-cross::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    border-radius: 2px;
+    opacity: 0.8;
+}
+.star-cross::before { width: 520%; height: 1px; }
+.star-cross::after  { width: 1px; height: 520%; }
+
+@keyframes twinkle {
+    0%, 100% { transform: scale(1);   filter: brightness(1); }
+    50%      { transform: scale(0.55); filter: brightness(0.5); }
+}
+
+.shooting-star {
+    position: absolute;
+    width: 130px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.95));
+    transform: rotate(28deg) translateX(0);
+    opacity: 0;
+    filter: drop-shadow(0 0 4px rgba(200,220,255,0.9));
+    animation: shoot 13s linear infinite;
+}
+@keyframes shoot {
+    0%   { opacity: 0; transform: rotate(28deg) translateX(-60px); }
+    1.5% { opacity: 1; }
+    6%   { opacity: 0; transform: rotate(28deg) translateX(460px); }
+    100% { opacity: 0; transform: rotate(28deg) translateX(460px); }
+}
+
+.moon {
+    position: absolute;
+    right: 15vw;
+    top: 5.5vh;
+    width: clamp(64px, 8.5vw, 124px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 62% 28%, rgba(170,165,140,0.55) 0 7%, transparent 8%),
+        radial-gradient(circle at 34% 58%, rgba(170,165,140,0.5) 0 10%, transparent 11%),
+        radial-gradient(circle at 70% 66%, rgba(170,165,140,0.45) 0 6%, transparent 7%),
+        radial-gradient(circle at 46% 24%, rgba(170,165,140,0.35) 0 4%, transparent 5%),
+        radial-gradient(circle at 32% 28%, #fffef6 0%, #f4eed6 52%, #d6d0b6 100%);
+    box-shadow:
+        0 0 40px 10px rgba(225,232,255,0.30),
+        0 0 120px 50px rgba(150,170,255,0.18),
+        0 0 260px 110px rgba(130,150,255,0.10);
+    animation: moon-breathe 9s ease-in-out infinite;
+}
+@keyframes moon-breathe {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(0.94); }
+}
+
+@media (max-width: 767px) {
+    .moon { right: auto; left: 7vw; top: 9vh; width: 58px; }
+}
+
+/* ========================================================================== */
+/*  Snow                                                                      */
+/* ========================================================================== */
+.snow-fall {
+    position: absolute;
+    top: -6vh;
+    will-change: transform;
+    animation: snowfall linear infinite;
+}
+.snow-sway {
+    display: block;
+    animation: snow-sway ease-in-out infinite alternate;
+}
+.snow-spin {
+    display: block;
+    animation: snow-spin linear infinite;
+    filter: drop-shadow(0 0 3px rgba(210,225,255,0.8));
+}
+.snow-dot {
+    display: block;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, rgba(235,243,255,0.9) 45%, rgba(235,243,255,0) 72%);
+    box-shadow: 0 0 6px rgba(220,232,255,0.7);
+}
+@keyframes snowfall {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, 112vh, 0); }
+}
+@keyframes snow-sway {
+    from { transform: translateX(calc(var(--sway) * -1)); }
+    to   { transform: translateX(var(--sway)); }
+}
+@keyframes snow-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================================================== */
+/*  Scene animations (SVG)                                                    */
+/* ========================================================================== */
+.draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-in 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes draw-in { to { stroke-dashoffset: 0; } }
+
+.grow-up {
+    transform-box: view-box;
+    animation: grow-up 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes grow-up {
+    from { opacity: 0; transform: scaleY(0.2); }
+    to   { opacity: 1; transform: scaleY(1); }
+}
+
+.bloom {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bloom 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bloom {
+    0%   { opacity: 0; transform: translateY(5px) scale(0.2) rotate(-18deg); }
+    35%  { opacity: 0.85; }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+/* lamp light: flows out of the bulb instead of popping in */
+.light-flow {
+    transform-box: view-box;
+    animation: light-flow 3.6s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+@keyframes light-flow {
+    0%   { opacity: 0; transform: scale(0.08); }
+    30%  { opacity: 0.55; }
+    100% { opacity: 1; transform: scale(1); }
+}
+.light-core {
+    animation: light-core 2.2s ease-in-out both;
+}
+@keyframes light-core {
+    0%   { opacity: 0; }
+    35%  { opacity: 0.25; }
+    55%  { opacity: 0.12; }
+    100% { opacity: 1; }
+}
+.light-cone {
+    transform-box: view-box;
+    animation: light-cone 3.4s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes light-cone {
+    0%   { opacity: 0; transform: scaleY(0.05) scaleX(0.3); }
+    40%  { opacity: 0.6; }
+    100% { opacity: 1; transform: scaleY(1) scaleX(1); }
+}
+.light-pool {
+    transform-box: view-box;
+    animation: light-pool 4s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+@keyframes light-pool {
+    0%   { opacity: 0; transform: scaleX(0.05) scaleY(0.4); }
+    50%  { opacity: 0.6; }
+    100% { opacity: 1; transform: scaleX(1) scaleY(1); }
+}
+
+.fade-in { animation: fade-in 1.4s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.fade-up { animation: fade-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.ground-line {
+    transform-box: view-box;
+    animation: line-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes line-grow {
+    from { transform: scaleX(0); opacity: 0; }
+    to   { transform: scaleX(1); opacity: 1; }
+}
+
+.ground-petal {
+    animation: petal-pop 1.1s ease both;
+}
+@keyframes petal-pop {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: sparkle ease-in-out infinite;
+}
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50%      { opacity: 1; transform: scale(1); }
+}
+
+.shed {
+    animation: shed linear infinite;
+    opacity: 0;
+}
+@keyframes shed {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    8%   { opacity: 0.95; }
+    35%  { transform: translate(calc(var(--drift) * 0.7), calc(var(--fall) * 0.35)) rotate(220deg); }
+    65%  { transform: translate(calc(var(--drift) * 0.45), calc(var(--fall) * 0.7)) rotate(400deg); }
+    92%  { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(var(--drift), var(--fall)) rotate(560deg); }
+}
+
+.lamp-flicker { animation: lamp-flicker 5.5s ease-in-out infinite; }
+@keyframes lamp-flicker {
+    0%, 100% { opacity: 1; }
+    18%      { opacity: 0.93; }
+    22%      { opacity: 1; }
+    57%      { opacity: 0.96; }
+    61%      { opacity: 0.9; }
+    64%      { opacity: 1; }
+}
+
+.mote {
+    animation: mote ease-in-out infinite alternate;
+    opacity: 0.8;
+}
+@keyframes mote {
+    from { transform: translate(0, 0); opacity: 0.15; }
+    50%  { opacity: 0.9; }
+    to   { transform: translate(var(--dx), -34px); opacity: 0.2; }
+}
+
+.window-lit { animation: window-lit 4s ease-in-out infinite; }
+@keyframes window-lit {
+    0%, 100% { opacity: 0.8; }
+    50%      { opacity: 0.35; }
+}
+
+.mist-a { animation: mist-drift 40s ease-in-out infinite alternate; }
+.mist-b { animation: mist-drift 52s ease-in-out infinite alternate-reverse; }
+@keyframes mist-drift {
+    from { transform: translateX(-50px); }
+    to   { transform: translateX(50px); }
+}
+
+/* ========================================================================== */
+/*  Text                                                                      */
+/* ========================================================================== */
+.glow-num {
+    color: #ffc2da;
+    text-shadow: 0 0 14px rgba(255,140,190,0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow-fall, .snow-sway, .snow-spin, .shed, .shooting-star, .mote, .mist-a, .mist-b { animation: none; }
+}

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import LoveTree from "@/components/LoveTree";
 
 function useSmoothScroll() {
@@ -42,11 +42,11 @@ function App() {
   useSmoothScroll();
   return (
     <div className="App" data-testid="app-root">
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route path="/" element={<LoveTree />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </div>
   );
 }
